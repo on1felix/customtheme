@@ -203,49 +203,23 @@ div[class*="channelTextArea"]:not([class*="popout"]):not([class*="modal"]) {
   transform: translateZ(0) !important;
 }
 
-/* Форма ввода */
-form[class*="form"] {
-  background: transparent !important;
-}
-
-/* Поле ввода текста */
-div[class*="textArea"]:not([class*="popout"]):not([class*="modal"]) {
-  background: transparent !important;
-}
-
-/* Контейнер внутри чат-бара */
-div[class*="channelTextArea"] div[class*="scrollableContainer"] {
-  background: transparent !important;
-}
-
-/* Внутренний контейнер */
-div[class*="channelTextArea"] div[class*="innerContainer"] {
-  background: transparent !important;
-}
-
-/* Исправление цветов текста в чат-баре */
-div[class*="channelTextArea"] [class*="textArea"] {
-  color: var(--text-normal) !important;
-}
-
-/* Плейсхолдер */
-div[class*="channelTextArea"] [class*="placeholder"] {
-  color: var(--text-muted) !important;
-}
-
-/* Кнопки с сохранением их функциональности */
-div[class*="channelTextArea"] button[class*="attachButton"]:hover,
-div[class*="channelTextArea"] button[class*="emojiButton"]:hover {
-  background-color: var(--background-modifier-hover) !important;
-}
-
 /* ======= НОВЫЕ СТИЛИ ДЛЯ ПРОЗРАЧНОСТИ ======= */
 
-/* Прозрачный индикатор печати с эффектом акрилла */
+:root {
+  --tm: 17px;
+}
+
 .typing_b88801 {
-  background: transparent !important;
-  backdrop-filter: blur(10px) saturate(1.2) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(1.2) !important;
+  margin: 1px var(--tm) 0 !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.034) !important;
+  border-radius: 40px 40px 0 0 !important;
+  box-sizing: border-box !important;
+}
+
+.form_f75fb0 {
+  border-top: none !important;
+  border-radius: 0 0 8px 8px !important;
 }
 
 /*-----------------------------------------------------------------------------------------------------*/
