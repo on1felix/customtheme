@@ -21,9 +21,9 @@ li[class*="messageListItem"]:hover {
     transform: translateX(6px);
 }
 
-/*-----Закругленный контур для сообщений-----*/
-.message__5126c {
-  border-radius: 12px !important;
+/*----- Закругленный контур для сообщений -----*/
+[class*="message_"] {
+    border-radius: 12px !important;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -36,23 +36,26 @@ div[class*="channelTextArea"]:not([class*="popout"]):not([class*="modal"]) {
   transform: translateZ(0) !important;
 }
 
-/* ======= НОВЫЕ СТИЛИ ДЛЯ ПРОЗРАЧНОСТИ ======= */
+/* ======= ПРОЗРАЧНОСТЬ ИНДИКАТОРА НАБОРА И ПОЛЯ СООБЩЕНИЙ ======= */
 
 :root {
-  --tm: 17px;
+    --tm: 17px;
 }
 
-.typing_b88801 {
-  margin: 1px var(--tm) 0 !important;
-  backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.034) !important;
-  border-radius: 40px 40px 0 0 !important;
-  box-sizing: border-box !important;
+/* Индикатор набора текста */
+[class*="typing_"] {
+    margin: 1px var(--tm) 0 !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.034) !important;
+    border-radius: 10px 10px 0 0 !important;
+    box-sizing: border-box !important;
 }
 
-.form_f75fb0 {
-  border-top: none !important;
-  border-radius: 0 0 8px 8px !important;
+/* Поле ввода сообщения */
+form[class*="form_"] {
+    border-top: none !important;
+    border-radius: 0 0 8px 8px !important;
 }
 
 /*-----------------------------------------------------------------------------------------------------*/
@@ -69,45 +72,55 @@ div[class*="channelTextArea"]:not([class*="popout"]):not([class*="modal"]) {
 /*-----------------------------------------------------------------------------------------------------*/
 
 /* Синий цвет и премиальное свечение для непрочитанных сообщений */
-.unread__2ea32,
-.unreadImportant__2ea32,
-.dm__972a0 .unreadPill__972a0 {
-  background-color: #58c1f2 !important;
-  animation: premiumGlow 2.5s ease-out infinite;
-  box-shadow: 0 0 0 0 rgba(88, 193, 242, 0.7);
+/* ==========================================================
+   BLUE GLOW — UNREAD MESSAGES
+========================================================== */
+
+/* Непрочитанные сообщения и индикаторы ЛС */
+[class*="unread_"],
+[class*="unreadImportant_"],
+[class*="unreadPill_"] {
+    background-color: #58c1f2 !important;
+    animation: premiumGlow 2.5s ease-out infinite;
+    box-shadow: 0 0 0 0 rgba(88, 193, 242, 0.7);
 }
 
-/* Делаем шарик в ЛС таким же как unread */
-.dm__972a0 .unreadPill__972a0 {
-  min-width: 8px !important;
-  height: 8px !important;
-  width: 8px !important;
-  border-radius: 50% !important;
-  padding: 0 !important;
-  font-size: 0 !important;
-  color: transparent !important;
+/* Круглый индикатор непрочитанного в ЛС */
+[class*="unreadPill_"] {
+    min-width: 8px !important;
+    height: 8px !important;
+    width: 8px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    color: transparent !important;
 }
 
-/* Keyframe для волн, которые постоянно идут наружу */
+/* Анимация премиального свечения */
 @keyframes premiumGlow {
-  0% {
-    box-shadow: 0 0 8px rgba(88, 193, 242, 0.8),
-                0 0 12px rgba(88, 193, 242, 0.5),
-                0 0 0 0 rgba(88, 193, 242, 0.7);
-    transform: scale(1);
-  }
-  25% {
-    box-shadow: 0 0 12px rgba(88, 193, 242, 0.6),
-                0 0 2px rgba(88, 193, 242, 0.3),
-                0 0 0 4px rgba(88, 193, 242, 0.1);
-    transform: scale(1.03);
-  }
-  100% {
-    box-shadow: 0 0 8px rgba(88, 193, 242, 0.8),
-                0 0 25px rgba(88, 193, 242, 0),
-                0 0 0 12px rgba(88, 193, 242, 0);
-    transform: scale(1);
-  }
+    0% {
+        box-shadow:
+            0 0 8px rgba(88, 193, 242, 0.8),
+            0 0 12px rgba(88, 193, 242, 0.5),
+            0 0 0 0 rgba(88, 193, 242, 0.7);
+        transform: scale(1);
+    }
+
+    25% {
+        box-shadow:
+            0 0 12px rgba(88, 193, 242, 0.6),
+            0 0 2px rgba(88, 193, 242, 0.3),
+            0 0 0 4px rgba(88, 193, 242, 0.1);
+        transform: scale(1.03);
+    }
+
+    100% {
+        box-shadow:
+            0 0 8px rgba(88, 193, 242, 0.8),
+            0 0 25px rgba(88, 193, 242, 0),
+            0 0 0 12px rgba(88, 193, 242, 0);
+        transform: scale(1);
+    }
 }
 
 /*-----------------------------------------------------------------------------------------------------*/
